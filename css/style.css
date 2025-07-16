@@ -1,0 +1,708 @@
+
+/* =========================================
+   01. DESIGN TOKENS
+========================================= */
+
+:root {
+    color-scheme: light;
+
+    --color-page: #f8f9fb;
+    --color-surface: #ffffff;
+    --color-surface-hover: #f9fafb;
+    --color-input: #ffffff;
+
+    --color-text: #20242c;
+    --color-text-secondary: #667085;
+    --color-muted: #98a1af;
+
+    --color-border: #e8ebf0;
+    --color-border-strong: #d8dde6;
+
+    --color-accent: #3568d4;
+    --color-accent-hover: #2857bd;
+    --color-accent-soft: #edf3ff;
+
+    --color-danger: #c34c4c;
+    --color-danger-soft: #fff1f1;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+
+    --shadow-card: 0 2px 8px rgba(25, 35, 55, 0.035);
+
+    --transition: 160ms ease;
+}
+
+
+/* =========================================
+   02. RESET & BASE
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    padding: 64px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    background: var(--color-page);
+    color: var(--color-text);
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(53, 104, 212, 0.25);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   03. APP CONTAINER
+========================================= */
+
+.todo-app {
+    width: 100%;
+    max-width: 510px;
+
+    padding: 32px;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-card);
+}
+
+
+/* =========================================
+   04. HEADER
+========================================= */
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    display: block;
+    margin-bottom: 10px;
+
+    color: var(--color-muted);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.app-heading h1 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1.3px;
+    line-height: 1.2;
+}
+
+.heading-period {
+    color: var(--color-accent);
+}
+
+.app-description {
+    margin-top: 7px;
+
+    color: var(--color-text-secondary);
+    font-size: 13px;
+}
+
+.task-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    padding-top: 15px;
+}
+
+.summary-number {
+    color: var(--color-accent);
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.summary-label {
+    margin-top: 3px;
+
+    color: var(--color-muted);
+    font-size: 11px;
+}
+
+
+/* =========================================
+   05. INPUT
+========================================= */
+
+.todo-input {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    min-height: 50px;
+    padding: 0 13px;
+
+    background: var(--color-input);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.todo-input:focus-within {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(53, 104, 212, 0.09);
+}
+
+.input-plus {
+    color: var(--color-accent);
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.todo-input input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+
+    color: var(--color-text);
+    background: transparent;
+    border: none;
+    outline: none;
+
+    font-size: 13px;
+}
+
+.todo-input input::placeholder {
+    color: #a4abb6;
+}
+
+.todo-input input:focus-visible {
+    outline: none;
+}
+
+.input-hint {
+    padding: 3px 6px;
+
+    color: var(--color-muted);
+    background: #f4f5f7;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+
+/* =========================================
+   06. TASK SECTION & FILTERS
+========================================= */
+
+.task-section {
+    margin-top: 29px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.tabs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.tabs button {
+    padding: 7px 10px;
+
+    color: var(--color-text-secondary);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition:
+        color var(--transition),
+        background var(--transition),
+        border-color var(--transition);
+}
+
+.tabs button:hover {
+    color: var(--color-text);
+    background: #f5f6f8;
+}
+
+.tabs button.active {
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+    border-color: #e1eaff;
+}
+
+.clear {
+    padding: 7px 9px;
+
+    color: var(--color-text-secondary);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition:
+        color var(--transition),
+        background var(--transition);
+}
+
+.clear:hover:not(:disabled) {
+    color: var(--color-danger);
+    background: var(--color-danger-soft);
+}
+
+.clear:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   07. LIST HEADING
+========================================= */
+
+.list-heading {
+    display: flex;
+    justify-content: space-between;
+
+    margin: 19px 2px 9px;
+
+    color: var(--color-muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#visibleCount {
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================
+   08. TASK ITEMS
+========================================= */
+
+#task-list {
+    list-style: none;
+}
+
+#task-list li {
+    position: relative;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    min-height: 51px;
+    margin-bottom: 7px;
+    padding: 8px 10px 8px 12px;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    transition:
+        background var(--transition),
+        border-color var(--transition);
+}
+
+#task-list li:hover {
+    background: var(--color-surface-hover);
+    border-color: var(--color-border-strong);
+}
+
+#task-list li label {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    flex: 1;
+    min-width: 0;
+
+    cursor: pointer;
+}
+
+#task-list li label span {
+    overflow-wrap: anywhere;
+
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 500;
+
+    transition:
+        color var(--transition),
+        opacity var(--transition);
+}
+
+
+/* Custom checkbox */
+
+#task-list input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+
+    background: #fff;
+    border: 1.5px solid #cbd2dc;
+    border-radius: 5px;
+
+    cursor: pointer;
+    transition:
+        background var(--transition),
+        border-color var(--transition);
+}
+
+#task-list input[type="checkbox"]:hover {
+    border-color: var(--color-accent);
+}
+
+#task-list input[type="checkbox"]:checked {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+#task-list input[type="checkbox"]:checked::after {
+    content: "";
+
+    display: block;
+    width: 4px;
+    height: 8px;
+
+    margin: 2px 0 0 5px;
+
+    border: solid white;
+    border-width: 0 1.7px 1.7px 0;
+
+    transform: rotate(45deg);
+}
+
+#task-list input[type="checkbox"]:focus-visible {
+    outline: 3px solid rgba(53, 104, 212, 0.25);
+    outline-offset: 3px;
+}
+
+
+/* Completed tasks */
+
+#task-list li.completed {
+    background: #fafbfc;
+}
+
+#task-list li.completed label span {
+    color: var(--color-muted);
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+}
+
+
+/* =========================================
+   09. TASK MENU
+========================================= */
+
+.menu {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.menu-trigger {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 32px;
+    height: 32px;
+
+    color: var(--color-muted);
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+
+    font-size: 20px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition:
+        color var(--transition),
+        background var(--transition);
+}
+
+.menu-trigger:hover,
+.menu.open .menu-trigger {
+    color: var(--color-text);
+    background: #eef0f3;
+}
+
+.menu-content {
+    display: none;
+
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+
+    z-index: 20;
+    min-width: 135px;
+    padding: 4px;
+
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+
+    box-shadow: 0 8px 24px rgba(20, 30, 50, 0.10);
+}
+
+.menu.open .menu-content {
+    display: block;
+}
+
+.menu-content div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 9px 10px;
+
+    color: var(--color-text-secondary);
+    border-radius: 5px;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition:
+        color var(--transition),
+        background var(--transition);
+}
+
+.menu-content div:hover {
+    color: var(--color-text);
+    background: #f3f5f8;
+}
+
+.menu-content div[data-action="delete"]:hover {
+    color: var(--color-danger);
+    background: var(--color-danger-soft);
+}
+
+
+/* =========================================
+   10. EMPTY STATE
+========================================= */
+
+.empty-state {
+    padding: 38px 15px 34px;
+    text-align: center;
+}
+
+.empty-state[hidden] {
+    display: none;
+}
+
+.empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 39px;
+    height: 39px;
+    margin: 0 auto 13px;
+
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+    border-radius: 50%;
+
+    font-size: 18px;
+}
+
+.empty-state h2 {
+    margin-bottom: 5px;
+
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.empty-state p {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+.app-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 24px;
+    padding-top: 16px;
+
+    color: var(--color-muted);
+    border-top: 1px solid var(--color-border);
+
+    font-size: 10px;
+}
+
+.footer-indicator {
+    width: 6px;
+    height: 6px;
+
+    background: #35a879;
+    border-radius: 50%;
+}
+
+.footer-version {
+    margin-left: auto;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+
+/* =========================================
+   12. VALIDATION & DISABLED STATES
+========================================= */
+
+.todo-input.input-error {
+    border-color: var(--color-danger);
+    box-shadow: 0 0 0 3px rgba(195, 76, 76, 0.08);
+}
+
+.todo-input.input-error input::placeholder {
+    color: var(--color-danger);
+}
+
+
+/* =========================================
+   13. RESPONSIVE
+========================================= */
+
+@media (max-width: 520px) {
+    body {
+        padding: 28px 14px;
+    }
+
+    .todo-app {
+        padding: 24px 18px;
+    }
+
+    .app-heading h1 {
+        font-size: 27px;
+    }
+
+    .tabs {
+        gap: 1px;
+    }
+
+    .tabs button {
+        padding: 7px 8px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 360px) {
+    .todo-app {
+        padding: 20px 13px;
+    }
+
+    .section-header {
+        gap: 4px;
+    }
+
+    .tabs button {
+        padding: 6px;
+        font-size: 10px;
+    }
+
+    .clear {
+        padding: 6px;
+        font-size: 10px;
+    }
+
+    .footer-version {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
