@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f9fb" />
+    <meta name="description" content="A simple, focused task manager." />
+    <title>Tasks — To-Do List</title>
+</head>
+<body>
+
+    <main class="todo-app">
+
+        <header class="app-header">
+            <div class="app-heading">
+                <span class="eyebrow">PERSONAL WORKSPACE</span>
+                <h1>My tasks<span class="heading-period">.</span></h1>
+                <p class="app-description">A little progress, every day.</p>
+            </div>
+
+            <div class="task-summary" aria-live="polite">
+                <span class="summary-number" id="taskCount">0</span>
+                <span class="summary-label">tasks left</span>
+            </div>
+        </header>
+
+        <section class="todo-input" aria-label="Add a task">
+            <span class="input-plus" aria-hidden="true">+</span>
+            <input
+                type="text"
+                id="task-input"
+                placeholder="Add a new task..."
+                maxlength="200"
+                aria-label="New task"
+                autocomplete="off"
+            />
+            <span class="input-hint">ENTER</span>
+        </section>
+
+        <section class="task-section">
+
+            <div class="section-header">
+                <div class="tabs" role="tablist" aria-label="Filter tasks">
+                    <button type="button" id="all" class="active"
+                        role="tab" aria-selected="true">All</button>
+                    <button type="button" id="pending"
+                        role="tab" aria-selected="false">Pending</button>
+                    <button type="button" id="completed"
+                        role="tab" aria-selected="false">Completed</button>
+                </div>
+
+                <button class="clear" id="clearAll" type="button">
+                    Clear all
+                </button>
+            </div>
+
+            <div class="list-heading">
+                <span>YOUR LIST</span>
+                <span id="visibleCount">0 ITEMS</span>
+            </div>
+
+            <ul id="task-list" aria-label="Task list"></ul>
+
+            <div class="empty-state" id="emptyState" hidden>
+                <div class="empty-icon" aria-hidden="true">✓</div>
+                <h2 id="emptyTitle">Nothing here yet</h2>
+                <p id="emptyDescription">
+                    Add a task above to get started.
+                </p>
+            </div>
+
+        </section>
+
+        <footer class="app-footer">
+            <span class="footer-indicator"></span>
+            <span>Your tasks are saved automatically.</span>
+            <span class="footer-version">STAY FOCUSED</span>
+        </footer>
+
+    </main>
+
+</body>
+    <link rel="stylesheet" href="../css/style.css" />
+    <script src="../js/script.js"></script>
+</html>
